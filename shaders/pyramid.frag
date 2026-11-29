@@ -14,12 +14,26 @@ layout(set = 0, binding = 0, std140) uniform Scene {
     vec4 lightColor;
     vec4 ambientColorIntensity;
     vec4 specularShininess;
+    mat4 lightViewProjection;
 } scene;
 
 layout(set = 0, binding = 1) uniform sampler2D albedoTexture;
+layout(set = 0, binding = 2) uniform sampler2DShadow shadowMap;
 
 vec3 safeNormalize(vec3 value) {
     return value * inversesqrt(max(dot(value, value), 1e-12));
+}
+
+float shadowVisibility() {
+    vec4 lightPosition = scene.lightViewProjection * vec4(worldPosition, 1.0);
+    vec3 projected = lightPosition.xyz / lightPosition.w;
+    vec2 shadowUV = projected.xy * 0.5 + 0.5;
+    // За пределами ортографической области карта теней не применяется.
+    if (projected.z <= 0.0 || projected.z >= 1.0 ||
+        any(lessThan(shadowUV, vec2(0.0))) || any(greaterThan(shadowUV, vec2(1.0)))) {
+        return 1.0;
+    }
+    return texture(shadowMap, vec3(shadowUV, projected.z));
 }
 
 void main() {
@@ -38,5 +52,6 @@ void main() {
     vec3 ambient = scene.ambientColorIntensity.rgb * scene.ambientColorIntensity.w * albedo;
     vec3 direct = scene.lightColor.rgb * scene.lightDirectionIntensity.w
         * (albedo * diffuse + scene.specularShininess.rgb * specular);
-    outColor = vec4(ambient + direct, 1.0);
+    // Фоновая подсветка сохраняется и в тени.
+    outColor = vec4(ambient + shadowVisibility() * direct, 1.0);
 }

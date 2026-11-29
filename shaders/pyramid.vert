@@ -16,6 +16,7 @@ layout(set = 0, binding = 0, std140) uniform Scene {
     vec4 lightColor;
     vec4 ambientColorIntensity;
     vec4 specularShininess;
+    mat4 lightViewProjection;
 } scene;
 
 void main() {

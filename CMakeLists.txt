@@ -121,6 +121,7 @@ if(GLSLC_FOUND)
 
 	compile_shader(pyramid.vert)
 	compile_shader(pyramid.frag)
+	compile_shader(shadow.vert)
 
 	add_custom_target(shaders DEPENDS ${_SHADER_BINARIES})
 	add_dependencies(${PROJECT_NAME} shaders)
