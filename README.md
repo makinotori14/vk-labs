@@ -6,6 +6,12 @@
 uniform-буфер и общий набор дескрипторов с image-sampler. Вершины и индексы
 загружаются в GPU-память через staging-буферы. Камера и освещение — из лабораторной №2.
 
+## Отчёт
+
+[PDF](docs/report/report.pdf) · [LaTeX и инструкция сборки](docs/report/README.md)
+
+## Запуск
+
 ```bash
 cmake --preset debug
 cmake --build build-debug --parallel
