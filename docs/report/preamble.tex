@@ -1,0 +1,59 @@
+\documentclass[14pt,a4paper]{extarticle}
+\usepackage{fontspec}
+\usepackage[russian]{babel}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{CMU Serif}}
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{CMU Sans Serif}}
+\IfFontExistsTF{Courier New}{\setmonofont{Courier New}[Scale=MatchLowercase]}{\setmonofont{CMU Typewriter Text}}
+\usepackage[left=30mm,right=15mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{enumitem}
+\usepackage[unicode,hidelinks,hypertexnames=false]{hyperref}
+\usepackage{microtype}
+\setstretch{1.2}
+\setlength{\parindent}{1.25cm}
+\setlength{\emergencystretch}{3em}
+\tolerance=2500
+\widowpenalty=10000
+\clubpenalty=10000
+\setlist{nosep,leftmargin=*}
+\captionsetup{font=small,labelsep=endash}
+\graphicspath{{images/}}
+\newcommand{\screenshot}[3]{%
+  \ifnum\value{figure}>0\clearpage\fi
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{#1}
+    \caption{#2}\label{#3}
+  \end{figure}}
+\newcommand{\reporttitle}{%
+  \hypersetup{pdftitle={Лабораторная работа №\labnumber. \labtopic},
+    pdfauthor={Хан Альберт Олегович, М8О-307БВ-24}}
+  \begin{titlepage}
+    \begin{center}
+      МОСКОВСКИЙ АВИАЦИОННЫЙ ИНСТИТУТ\\
+      (НАЦИОНАЛЬНЫЙ ИССЛЕДОВАТЕЛЬСКИЙ УНИВЕРСИТЕТ)
+
+      \vspace{1cm}
+      Институт №8 «Компьютерные науки и прикладная математика»\\[0.4cm]
+      Кафедра 806 «Вычислительная математика и программирование»
+
+      \vfill
+      {\Large\bfseries Лабораторная работа №\labnumber}\\[0.5cm]
+      по курсу «Компьютерная графика»\\[0.5cm]
+      {\large\bfseries \labtopic}\\[0.4cm]
+      Вариант 6 — Пирамида
+      \vfill
+    \end{center}
+    \begin{flushright}
+      Выполнил: Хан Альберт Олегович\\
+      Группа: М8О-307БВ-24\\
+      Преподаватель: В. Д. Бахарев
+    \end{flushright}
+    \vfill
+    \begin{center}Москва, 2026\end{center}
+  \end{titlepage}}
