@@ -2,6 +2,12 @@
 
 Вариант 6 — Пирамида
 
+## Отчёт
+
+[PDF](docs/report/report.pdf) · [LaTeX и инструкция сборки](docs/report/README.md)
+
+## Запуск
+
 ```bash
 cmake --preset debug
 cmake --build build-debug --parallel
